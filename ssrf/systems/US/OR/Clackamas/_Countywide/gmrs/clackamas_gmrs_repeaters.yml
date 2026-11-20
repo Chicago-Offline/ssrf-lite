@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=../../../../../../_schema/ssrf-lite-0.10.0.schema.json
+$schema: "../../../../../../_schema/ssrf-lite-0.10.0.schema.json"
+ssrf_lite_version: "0.10.0"
+ssrf_lite:
+  sources:
+    - name: "myGMRS.com repeater directory - Portland metro (ZIP 97222 proximity search, signed in)"
+      url: "https://mygmrs.com/repeaters"
+      accessed: "2026-11-20"
+
+# Clackamas County, OR GMRS repeaters - Nick's home county (Milwaukie).
+# All entries below are listed "Open System" (no access request required).
+#
+# NOTE ON CALL SIGNS: myGMRS's results table does not expose the licensee call
+# sign, only the repeater's display name. Call signs were read off the detail
+# page for the Oregon City machines only; the rest are intentionally LEFT OUT
+# rather than guessed. 'call_sign' is optional in the schema and nothing in the
+# codeplug path needs it. Fill from the detail pages when convenient.
+
+organizations:
+  - id: org_lak17r
+    name: "LAK17R (Lake Oswego)"
+  - id: org_oregon_city_575
+    name: "Oregon City 575 (co-channel group: WRAS495 + WQJX338)"
+  - id: org_estacada_625
+    name: "Estacada625"
+  - id: org_canby_fire
+    name: "Canby Fire District"
+
+locations:
+  - id: loc_lake_oswego
+    name: "Lake Oswego, Clackamas County, OR"
+  - id: loc_oregon_city
+    name: "Oregon City, Clackamas County, OR"
+  - id: loc_estacada
+    name: "Estacada, Clackamas County, OR"
+  - id: loc_canby
+    name: "Canby, Clackamas County, OR"
+
+stations:
+  - id: stn_lak17r
+    organization_id: org_lak17r
+    location_id: loc_lake_oswego
+    service: gmrs
+  - id: stn_oregon_city_575
+    call_sign: "WRAS495"
+    organization_id: org_oregon_city_575
+    location_id: loc_oregon_city
+    service: gmrs
+  - id: stn_estacada_625
+    organization_id: org_estacada_625
+    location_id: loc_estacada
+    service: gmrs
+  - id: stn_canby_fire
+    organization_id: org_canby_fire
+    location_id: loc_canby
+    service: gmrs
+
+rf_chains:
+  # Repeater perspective: tx = output you listen to, rx = input you key up on.
+  # GMRS repeater inputs are always output +5.000 MHz (467.x / 462.x).
+  - id: chain_lak17r_600
+    station_id: stn_lak17r
+    tx:
+      freq_mhz: 462.600
+      emission: "20K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 467.600
+    mode:
+      type: "FM"
+      ctcss_tx_hz: 123.0
+      ctcss_rx_hz: 123.0
+  - id: chain_oregon_city_575
+    station_id: stn_oregon_city_575
+    tx:
+      freq_mhz: 462.575
+      emission: "20K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 467.575
+    mode:
+      type: "FM"
+      ctcss_tx_hz: 110.9
+      ctcss_rx_hz: 110.9
+  - id: chain_estacada_625
+    station_id: stn_estacada_625
+    tx:
+      freq_mhz: 462.625
+      emission: "20K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 467.625
+    mode:
+      type: "FM"
+      ctcss_tx_hz: 67.0
+      ctcss_rx_hz: 67.0
+  - id: chain_canby_fire_625
+    station_id: stn_canby_fire
+    tx:
+      freq_mhz: 462.625
+      emission: "20K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 467.625
+    mode:
+      type: "FM"
+      ctcss_tx_hz: 162.2
+      ctcss_rx_hz: 162.2
+
+authorizations:
+  - id: auth_fcc_gmrs
+    authority: "FCC"
+    service: gmrs
+    class: "GMRS license"
+    notes: "Operation under 47 CFR Part 95 Subpart E. Repeater use requires an individual GMRS licence."
+
+assignments:
+  - id: asgn_lak17r_600
+    short_name: "LAKOSW"
+    channel_name: "LAK17R Lake Oswego 600"
+    rf_chain_id: chain_lak17r_600
+    usage: repeater
+    authorization_id: auth_fcc_gmrs
+    notes: >-
+      Open repeater on the GMRS 600 pair, CTCSS 123.0 Hz both directions.
+      Geographically the CLOSEST listed GMRS machine to Milwaukie - make this
+      the priority GMRS channel on Nick's radio.
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "WRXC682"
+      note: "myGMRS.com directory listing (signed in). Not monitored on air."
+  - id: asgn_oregon_city_575
+    short_name: "ORCITY"
+    channel_name: "Oregon City 575"
+    rf_chain_id: chain_oregon_city_575
+    usage: repeater
+    authorization_id: auth_fcc_gmrs
+    notes: >-
+      ONE channel deliberately covers THREE separate listings. myGMRS shows
+      "Oregon City 575" (id 3525, owner WRAS495), "Oregon City 575" (id 11972,
+      owner WQJX338) and "Oregon City 575-2" (id 12006, owner WQJX338) - all on
+      462.5750/467.5750 with CTCSS 110.9 both ways. Detail pages were checked:
+      these are genuinely distinct machines under two different licensees, NOT
+      duplicate directory rows. Because frequency and tone are identical, a
+      single channel works all three, so do not emit three channels.
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "WRXC682"
+      note: "myGMRS.com listings 3525/11972/12006, owners confirmed on detail pages."
+  - id: asgn_estacada_625
+    short_name: "ESTACA"
+    channel_name: "Estacada 625"
+    rf_chain_id: chain_estacada_625
+    usage: repeater
+    authorization_id: auth_fcc_gmrs
+    notes: >-
+      Open repeater on the GMRS 625 pair, CTCSS 67.0 Hz both directions.
+      Co-channel with Canby Fire District and Portland's Overlook 625 - all
+      three share 462.6250 and are separated only by tone.
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "WRXC682"
+      note: "myGMRS.com directory listing (signed in). Not monitored on air."
+  - id: asgn_canby_fire_625
+    short_name: "CANBY"
+    channel_name: "Canby Fire 625"
+    rf_chain_id: chain_canby_fire_625
+    usage: repeater
+    authorization_id: auth_fcc_gmrs
+    notes: >-
+      Open repeater on the GMRS 625 pair, CTCSS 162.2 Hz both directions.
+      Despite the name this is a GMRS machine in the Part 95E pool, NOT the
+      fire district's dispatch system - it carries no public-safety traffic.
+      Co-channel with Estacada625 and Overlook 625, separated by tone.
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "WRXC682"
+      note: "myGMRS.com directory listing (signed in). Not monitored on air."

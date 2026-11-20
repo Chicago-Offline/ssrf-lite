@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=../../../../../../_schema/ssrf-lite-0.10.0.schema.json
+$schema: "../../../../../../_schema/ssrf-lite-0.10.0.schema.json"
+ssrf_lite_version: "0.10.0"
+ssrf_lite:
+  sources:
+    - name: "myGMRS.com repeater directory - Portland metro (ZIP 97222 proximity search, signed in)"
+      url: "https://mygmrs.com/repeaters"
+      accessed: "2026-11-20"
+
+# Washington County, OR GMRS repeaters (Beaverton / Sherwood / Tualatin /
+# Forest Grove - Portland's west side). All listed "Open System".
+# See the call-sign note in the Clackamas file.
+
+organizations:
+  - id: org_huy600
+    name: "Huy600 (Beaverton)"
+  - id: org_cooper_mountain
+    name: "Cooper Mountain"
+  - id: org_sherwood700
+    name: "Sherwood700"
+  - id: org_tualatin_cert
+    name: "Tualatin CERT GMRS Radio Net"
+  - id: org_forest_grove_fern_hill
+    name: "Forest Grove (Fern Hill)"
+
+locations:
+  - id: loc_beaverton_huy
+    name: "Beaverton, Washington County, OR"
+  - id: loc_cooper_mountain
+    name: "Cooper Mountain, Beaverton, Washington County, OR"
+  - id: loc_sherwood
+    name: "Sherwood, Washington County, OR"
+  - id: loc_tualatin
+    name: "Tualatin, Washington County, OR"
+  - id: loc_forest_grove
+    name: "Fern Hill, Forest Grove, Washington County, OR"
+
+stations:
+  - id: stn_huy600
+    organization_id: org_huy600
+    location_id: loc_beaverton_huy
+    service: gmrs
+  - id: stn_cooper_mountain
+    organization_id: org_cooper_mountain
+    location_id: loc_cooper_mountain
+    service: gmrs
+  - id: stn_sherwood700
+    organization_id: org_sherwood700
+    location_id: loc_sherwood
+    service: gmrs
+  - id: stn_tualatin_cert
+    organization_id: org_tualatin_cert
+    location_id: loc_tualatin
+    service: gmrs
+  - id: stn_forest_grove_fern_hill
+    organization_id: org_forest_grove_fern_hill
+    location_id: loc_forest_grove
+    service: gmrs
+
+rf_chains:
+  - id: chain_huy600
+    station_id: stn_huy600
+    tx:
+      freq_mhz: 462.600
+      emission: "20K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 467.600
+    mode:
+      type: "FM"
+      ctcss_tx_hz: 118.8
+      ctcss_rx_hz: 118.8
+  - id: chain_cooper_mountain_650
+    station_id: stn_cooper_mountain
+    tx:
+      freq_mhz: 462.650
+      emission: "20K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 467.650
+    mode:
+      type: "FM"
+      ctcss_tx_hz: 107.2
+      ctcss_rx_hz: 107.2
+  - id: chain_sherwood700
+    station_id: stn_sherwood700
+    tx:
+      freq_mhz: 462.700
+      emission: "20K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 467.700
+    mode:
+      type: "FM"
+      ctcss_tx_hz: 141.3
+      ctcss_rx_hz: 141.3
+  - id: chain_tualatin_cert_575
+    station_id: stn_tualatin_cert
+    tx:
+      freq_mhz: 462.575
+      emission: "20K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 467.575
+    mode:
+      type: "FM"
+      ctcss_tx_hz: 123.0
+      # NO ctcss_rx_hz on purpose - see assignment note. Output tone is
+      # published as "Unlisted", so RX is carrier squelch until confirmed.
+  - id: chain_forest_grove_575
+    station_id: stn_forest_grove_fern_hill
+    tx:
+      freq_mhz: 462.575
+      emission: "20K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 467.575
+    mode:
+      type: "FM"
+      ctcss_tx_hz: 136.5
+      ctcss_rx_hz: 136.5
+
+authorizations:
+  - id: auth_fcc_gmrs
+    authority: "FCC"
+    service: gmrs
+    class: "GMRS license"
+    notes: "Operation under 47 CFR Part 95 Subpart E. Repeater use requires an individual GMRS licence."
+
+assignments:
+  - id: asgn_huy600
+    short_name: "HUY600"
+    channel_name: "Huy600 Beaverton"
+    rf_chain_id: chain_huy600
+    usage: repeater
+    authorization_id: auth_fcc_gmrs
+    notes: >-
+      Open repeater on the GMRS 600 pair, CTCSS 118.8 Hz both directions.
+      Co-channel with LAK17R (Lake Oswego, 123.0) - tone is the only split.
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "WRXC682"
+      note: "myGMRS.com directory listing (signed in). Not monitored on air."
+  - id: asgn_cooper_mountain_650
+    short_name: "COOPMT"
+    channel_name: "Cooper Mountain 650"
+    rf_chain_id: chain_cooper_mountain_650
+    usage: repeater
+    authorization_id: auth_fcc_gmrs
+    notes: >-
+      Open repeater on the GMRS 650 pair, CTCSS 107.2 Hz both directions.
+      Only machine in the metro set on 462.6500, so no co-channel conflict.
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "WRXC682"
+      note: "myGMRS.com directory listing (signed in). Not monitored on air."
+  - id: asgn_sherwood700
+    short_name: "SHRWD"
+    channel_name: "Sherwood 700"
+    rf_chain_id: chain_sherwood700
+    usage: repeater
+    authorization_id: auth_fcc_gmrs
+    notes: >-
+      Open repeater on the GMRS 700 pair, CTCSS 141.3 Hz both directions.
+      Only machine in the metro set on 462.7000.
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "WRXC682"
+      note: "myGMRS.com directory listing (signed in). Not monitored on air."
+  - id: asgn_tualatin_cert_575
+    short_name: "TUALCT"
+    channel_name: "Tualatin CERT 575"
+    rf_chain_id: chain_tualatin_cert_575
+    usage: repeater
+    authorization_id: auth_fcc_gmrs
+    notes: >-
+      Open repeater on the GMRS 575 pair. INPUT tone is published as 123.0 Hz
+      but the OUTPUT tone is listed "Unlisted", so no CTCSS decode is recorded
+      and the channel must be built carrier-squelch on RX. Do NOT copy 123.0
+      into the decode slot - if the machine actually sends a different tone,
+      or none, a wrong decode silences the channel completely. Community
+      emergency-response net; traffic is CERT exercises, not public safety.
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "WRXC682"
+      note: "myGMRS.com listing 11218 (signed in). Output tone unpublished."
+  - id: asgn_forest_grove_575
+    short_name: "FRSTGR"
+    channel_name: "Forest Grove 575"
+    rf_chain_id: chain_forest_grove_575
+    usage: repeater
+    authorization_id: auth_fcc_gmrs
+    notes: >-
+      Open repeater on the GMRS 575 pair, CTCSS 136.5 Hz both directions.
+      Far west end of the metro - marginal from Milwaukie, include for travel.
+      Co-channel with Oregon City 575 (110.9) and Tualatin CERT (123.0 in).
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "WRXC682"
+      note: "myGMRS.com directory listing (signed in). Not monitored on air."

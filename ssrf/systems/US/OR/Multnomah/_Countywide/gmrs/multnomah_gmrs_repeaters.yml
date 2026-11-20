@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../../../../../_schema/ssrf-lite-0.10.0.schema.json
+$schema: "../../../../../../_schema/ssrf-lite-0.10.0.schema.json"
+ssrf_lite_version: "0.10.0"
+ssrf_lite:
+  sources:
+    - name: "myGMRS.com repeater directory - Portland metro (ZIP 97222 proximity search, signed in)"
+      url: "https://mygmrs.com/repeaters"
+      accessed: "2026-11-20"
+
+# Multnomah County, OR GMRS repeaters (Portland proper).
+# Only ONE Multnomah machine came back within range of Milwaukie (ZIP 97222);
+# this is not a full county census, it is the Portland-metro proximity set.
+# See the call-sign note in the Clackamas file - licensee calls are not exposed
+# in myGMRS's results table and are deliberately omitted rather than guessed.
+
+organizations:
+  - id: org_overlook_625
+    name: "Overlook 625"
+
+locations:
+  - id: loc_portland_overlook
+    name: "Portland (Overlook), Multnomah County, OR"
+
+stations:
+  - id: stn_overlook_625
+    organization_id: org_overlook_625
+    location_id: loc_portland_overlook
+    service: gmrs
+
+rf_chains:
+  - id: chain_overlook_625
+    station_id: stn_overlook_625
+    tx:
+      freq_mhz: 462.625
+      emission: "20K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 467.625
+    mode:
+      type: "FM"
+      ctcss_tx_hz: 156.7
+      ctcss_rx_hz: 156.7
+
+authorizations:
+  - id: auth_fcc_gmrs
+    authority: "FCC"
+    service: gmrs
+    class: "GMRS license"
+    notes: "Operation under 47 CFR Part 95 Subpart E. Repeater use requires an individual GMRS licence."
+
+assignments:
+  - id: asgn_overlook_625
+    short_name: "OVRLK"
+    channel_name: "Overlook 625 Portland"
+    rf_chain_id: chain_overlook_625
+    usage: repeater
+    authorization_id: auth_fcc_gmrs
+    notes: >-
+      Open repeater on the GMRS 625 pair, CTCSS 156.7 Hz both directions.
+      In-city Portland coverage. Co-channel with Estacada625 (67.0) and Canby
+      Fire (162.2) in Clackamas - same 462.6250 output, tone is the only split.
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "WRXC682"
+      note: "myGMRS.com directory listing (signed in). Not monitored on air."

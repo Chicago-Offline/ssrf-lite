@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../../../../_schema/ssrf-lite-0.10.0.schema.json
+$schema: "../../../../../_schema/ssrf-lite-0.10.0.schema.json"
+ssrf_lite_version: "0.10.0"
+ssrf_lite:
+  sources:
+    - name: "Oregon Relay Radio Council (ORRC) - Published Coordinations"
+      url: "https://orrc.org/Coordinations/Published"
+      accessed: "2026-11-20"
+
+# Colton, Clackamas County, OR - WB6EGS 70 cm, trustee KJ7IY. ORRC flags "oet88.5": open, emergency power, tone 88.5.
+
+organizations:
+  - id: org_egs441
+    name: "WB6EGS (trustee KJ7IY)"
+
+locations:
+  - id: loc_egs441
+    name: "Colton, Clackamas County, OR"
+
+stations:
+  - id: stn_egs441
+    call_sign: "WB6EGS"
+    organization_id: org_egs441
+    location_id: loc_egs441
+    service: "amateur"
+
+rf_chains:
+  - id: chain_egs441
+    station_id: stn_egs441
+    tx:
+      freq_mhz: 441.4000
+      emission: "16K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 446.4000
+    mode:
+      type: "FM"
+      ctcss_rx_hz: 88.5
+
+authorizations:
+  - id: auth_fcc_amateur_t
+    authority: "FCC"
+    service: "amateur"
+    class: "Technician or higher"
+    identifier: null
+    notes: "TX requires a US amateur license."
+
+assignments:
+  - id: asgn_egs441
+    short_name: "COL441"
+    channel_name: "WB6EGS Colton 441.4000"
+    rf_chain_id: chain_egs441
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "KC9MHE"
+      note: "Coordinator published listing only. Not monitored on air."

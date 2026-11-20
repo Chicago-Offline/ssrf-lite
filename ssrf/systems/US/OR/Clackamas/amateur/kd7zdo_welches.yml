@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../../../../_schema/ssrf-lite-0.10.0.schema.json
+$schema: "../../../../../_schema/ssrf-lite-0.10.0.schema.json"
+ssrf_lite_version: "0.10.0"
+ssrf_lite:
+  sources:
+    - name: "Oregon Relay Radio Council (ORRC) - Published Coordinations"
+      url: "https://orrc.org/Coordinations/Published"
+      accessed: "2026-11-20"
+
+# Welches, Clackamas County, OR - KD7ZDO 70 cm. ORRC flags "oet107.2": open, emergency power, tone 107.2. Mt Hood corridor.
+
+organizations:
+  - id: org_zdo440
+    name: "KD7ZDO"
+
+locations:
+  - id: loc_zdo440
+    name: "Welches, Clackamas County, OR"
+
+stations:
+  - id: stn_zdo440
+    call_sign: "KD7ZDO"
+    organization_id: org_zdo440
+    location_id: loc_zdo440
+    service: "amateur"
+
+rf_chains:
+  - id: chain_zdo440
+    station_id: stn_zdo440
+    tx:
+      freq_mhz: 440.1250
+      emission: "16K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 445.1250
+    mode:
+      type: "FM"
+      ctcss_rx_hz: 107.2
+
+authorizations:
+  - id: auth_fcc_amateur_t
+    authority: "FCC"
+    service: "amateur"
+    class: "Technician or higher"
+    identifier: null
+    notes: "TX requires a US amateur license."
+
+assignments:
+  - id: asgn_zdo440
+    short_name: "WEL440"
+    channel_name: "KD7ZDO Welches 440.1250"
+    rf_chain_id: chain_zdo440
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t
+    verified:
+      date: "2026-11-20"
+      method: "published"
+      by: "KC9MHE"
+      note: "Coordinator published listing only. Not monitored on air."
