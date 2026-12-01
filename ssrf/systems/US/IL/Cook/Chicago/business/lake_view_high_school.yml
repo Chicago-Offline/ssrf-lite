@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../../../_schema/ssrf-lite-0.10.0.schema.json
+$schema: "../../../../../../_schema/ssrf-lite-0.10.0.schema.json"
+ssrf_lite_version: "0.10.0"
+ssrf_lite:
+  sources:
+    - name: "RadioReference - Chicago Public Schools"
+      url: "https://www.radioreference.com/db/aid/10883"
+      accessed: "2026-11-30"
+    - name: "RadioReference FCC license data - WQWC534"
+      url: "https://www.radioreference.com/db/fcc/callsign/WQWC534"
+      accessed: "2026-11-30"
+
+organizations:
+  - id: org_chicago_schools
+    name: "City of Chicago School District 299"
+
+locations:
+  - id: loc_lake_view_high_school
+    name: "Lake View High School, 4015 N Ashland Ave, Chicago"
+    lat: 41.95511
+    lon: -87.66864
+
+stations:
+  - id: stn_lake_view_wqwc534
+    call_sign: "WQWC534"
+    organization_id: org_chicago_schools
+    location_id: loc_lake_view_high_school
+    service: "business_itinerant_part90"
+
+antennas:
+  - id: ant_lake_view_wqwc534
+    station_id: stn_lake_view_wqwc534
+    name: "Lake View High School repeater"
+
+rf_chains:
+  - id: chain_lake_view_nxdn
+    station_id: stn_lake_view_wqwc534
+    antenna_id: ant_lake_view_wqwc534
+    tx: {freq_mhz: 462.400}
+    mode:
+      type: "NXDN"
+      nxdn_ran: 2
+      notes: "NXDN48. Repeater input not published by source."
+
+assignments:
+  - id: asgn_lake_view_nxdn
+    channel_name: "Lake View HS NXDN"
+    rf_chain_id: chain_lake_view_nxdn
+    usage: "repeater"
+
+comments:
+  - text: >-
+      RadioReference lists this NXDN repeater for Lake View High School. Its FCC
+      listing shows WQWC534 expired on 2025-07-16; current authorization and
+      on-air status have not been independently confirmed. Retained as a
+      monitoring reference, not evidence of authorization to transmit.

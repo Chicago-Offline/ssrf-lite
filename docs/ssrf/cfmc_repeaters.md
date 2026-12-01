@@ -7,25 +7,26 @@
 
 ## Overview
 
-- **Assignments:** 7
+- **Assignments:** 9
 - **Services:** amateur
 - **Organizations:** 1
 - **Locations:** 3
-- **RF Chains:** 7
+- **RF Chains:** 9
 - **Channel Plans:** 0
 - **Contacts:** 0
 
 ### Modes
 - **FM:** 5
+- **P25:** 2
 - **D-STAR:** 1
 - **C4FM:** 1
 
 ### Usage Types
-- **Repeater:** 7
+- **Repeater:** 9
 
 ### Frequency Bands
-- **VHF (136-174 MHz):** 3
-- **UHF (400-480 MHz):** 2
+- **VHF (136-174 MHz):** 4
+- **UHF (400-480 MHz):** 3
 - **Other:** 2
 
 ## Organizations
@@ -45,10 +46,12 @@
 
 ## Assignments
 
-### Unknown (7 assignments)
+### Unknown (9 assignments)
 
 - **asgn_cfmc_440** - repeater
+- **asgn_cfmc_440_p25** - repeater
 - **asgn_cfmc_2m** - repeater
+- **asgn_cfmc_2m_p25** - repeater
 - **asgn_cfmc_220_north** - repeater
 - **asgn_cfmc_220_south** - repeater
 - **asgn_cfmc_dstar_440** - repeater

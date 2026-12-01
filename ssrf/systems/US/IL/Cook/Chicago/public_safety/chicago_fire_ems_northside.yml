@@ -5,6 +5,11 @@
 
 $schema: "../../../../../../_schema/ssrf-lite-0.10.0.schema.json"
 ssrf_lite_version: "0.10.0"
+ssrf_lite:
+  sources:
+    - name: "RadioReference - Cook County, Chicago Fire / EMS"
+      url: "https://www.radioreference.com/db/browse/ctid/606"
+      accessed: "2026-11-30"
 organizations:
   - id: org_cfd
     name: "Chicago Fire Department"
@@ -118,6 +123,66 @@ rf_chains:
       freq_mhz: 458.175
       emission: "11K2F3E"
     mode: {type: "FM", ctcss_tx_hz: 225.7}
+
+  - id: chain_cfd_fg_d
+    station_id: stn_cfd
+    antenna_id: ant_cfd
+    tx: {freq_mhz: 458.025}
+    mode: {type: "P25", nac: 659}
+
+  - id: chain_cfd_cmd_d
+    station_id: stn_cfd
+    antenna_id: ant_cfd
+    tx: {freq_mhz: 458.125}
+    mode: {type: "P25", nac: 659}
+
+  - id: chain_cfd_tac_d
+    station_id: stn_cfd
+    antenna_id: ant_cfd
+    tx: {freq_mhz: 470.1625}
+    mode: {type: "P25", nac: 659}
+
+  - id: chain_cfd_ops7_d
+    station_id: stn_cfd
+    antenna_id: ant_cfd
+    tx: {freq_mhz: 480.6625}
+    mode: {type: "P25", nac: 659}
+
+  - id: chain_cfd_ops8_d
+    station_id: stn_cfd
+    antenna_id: ant_cfd
+    tx: {freq_mhz: 476.2875}
+    mode: {type: "P25", nac: 659}
+
+  - id: chain_cfd_ops9_d
+    station_id: stn_cfd
+    antenna_id: ant_cfd
+    tx: {freq_mhz: 479.2875}
+    mode: {type: "P25", nac: 659}
+
+  - id: chain_cfd_ops10_d
+    station_id: stn_cfd
+    antenna_id: ant_cfd
+    tx: {freq_mhz: 477.6625}
+    mode: {type: "P25", nac: 659}
+
+  - id: chain_cfd_specevt1_d
+    station_id: stn_cfd
+    antenna_id: ant_cfd
+    tx: {freq_mhz: 478.500}
+    mode: {type: "P25", nac: 659}
+
+  - id: chain_cfd_specevt2_d
+    station_id: stn_cfd
+    antenna_id: ant_cfd
+    tx: {freq_mhz: 481.500}
+    mode: {type: "P25", nac: 659}
+
+  - id: chain_cfd_admin_d
+    station_id: stn_cfd
+    antenna_id: ant_cfd
+    tx: {freq_mhz: 458.175}
+    mode: {type: "P25", nac: 659}
 
     # Northside fire/EMS conventional (backups/dispatch)
   - id: chain_red_south_bu
@@ -240,6 +305,56 @@ assignments:
     rf_chain_id: chain_cfd_admin_a
     usage: "simplex"
 
+  - id: asg_cfd_fg_d
+    channel_name: "CFD Fireground P25"
+    rf_chain_id: chain_cfd_fg_d
+    usage: "simplex"
+
+  - id: asg_cfd_cmd_d
+    channel_name: "CFD Command P25"
+    rf_chain_id: chain_cfd_cmd_d
+    usage: "simplex"
+
+  - id: asg_cfd_tac_d
+    channel_name: "CFD Tac P25"
+    rf_chain_id: chain_cfd_tac_d
+    usage: "simplex"
+
+  - id: asg_cfd_ops7_d
+    channel_name: "CFD Ops 7 P25"
+    rf_chain_id: chain_cfd_ops7_d
+    usage: "simplex"
+
+  - id: asg_cfd_ops8_d
+    channel_name: "CFD Ops 8 P25"
+    rf_chain_id: chain_cfd_ops8_d
+    usage: "simplex"
+
+  - id: asg_cfd_ops9_d
+    channel_name: "CFD Ops 9 P25"
+    rf_chain_id: chain_cfd_ops9_d
+    usage: "simplex"
+
+  - id: asg_cfd_ops10_d
+    channel_name: "CFD Ops 10 P25"
+    rf_chain_id: chain_cfd_ops10_d
+    usage: "simplex"
+
+  - id: asg_cfd_specevt1_d
+    channel_name: "CFD Spec Event 1 P25"
+    rf_chain_id: chain_cfd_specevt1_d
+    usage: "simplex"
+
+  - id: asg_cfd_specevt2_d
+    channel_name: "CFD Spec Event 2 P25"
+    rf_chain_id: chain_cfd_specevt2_d
+    usage: "simplex"
+
+  - id: asg_cfd_admin_d
+    channel_name: "CFD Admin P25"
+    rf_chain_id: chain_cfd_admin_d
+    usage: "simplex"
+
     # Northside Fire/EMS (merged into Fire/EMS zone name)
   - id: asg_red_south_bu
     channel_name: "RED South BU"
@@ -283,4 +398,4 @@ assignments:
 
 comments:
   - text: |
-      Primary CFD operations are on the OEMC 800 MHz P25 system; those talkgroups are omitted. This file includes analogue backups and tac/ops channels and a curated set of nearby northside fire channels suitable for OpenGD77 RX-only monitoring.
+      Primary CFD operations are on the OEMC 800 MHz P25 system; those talkgroups are omitted. This file includes analogue and P25 tac/ops channels and a curated set of nearby northside fire channels.

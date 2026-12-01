@@ -5,7 +5,7 @@ ssrf_lite:
   sources:
     - name: "Chicago FM Club — CFMC Repeaters"
       url: "https://chicagofmclub.org/club-resources/cfmc-repeaters/"
-      accessed: "2025-09-19"
+      accessed: "2026-11-30"
 
 organizations:
   - id: org_cfmc
@@ -112,6 +112,18 @@ rf_chains:
       ctcss_rx_hz: 114.8
       ctcss_tx_hz: 114.8
 
+  - id: chain_cfmc_440_p25
+    station_id: stn_cfmc_440
+    antenna_id: ant_cfmc_440
+    tx:
+      freq_mhz: 443.750
+    rx:
+      freq_mhz: 448.750
+    mode:
+      type: "P25"
+      nac: 659
+      notes: "NAC 293 hex. Analog use has priority; check for analog traffic before transmitting."
+
   # 2m analog FM with EchoLink & AllStar
   - id: chain_cfmc_2m_fm
     station_id: stn_cfmc_2m
@@ -126,6 +138,18 @@ rf_chains:
       type: "FM"
       ctcss_rx_hz: 107.2
       ctcss_tx_hz: 107.2
+
+  - id: chain_cfmc_2m_p25
+    station_id: stn_cfmc_2m
+    antenna_id: ant_cfmc_2m
+    tx:
+      freq_mhz: 146.760
+    rx:
+      freq_mhz: 146.160
+    mode:
+      type: "P25"
+      nac: 659
+      notes: "NAC 293 hex. Analog use has priority; check for analog traffic before transmitting."
 
   # 220 MHz North analog FM (~15 W)
   - id: chain_cfmc_220_north_fm
@@ -214,10 +238,24 @@ assignments:
     usage: "repeater"
     authorization_id: auth_fcc_amateur_t
 
+  - id: asgn_cfmc_440_p25
+    short_name: "CFMC7P"
+    channel_name: "WA9ORC 443.75 P25"
+    rf_chain_id: chain_cfmc_440_p25
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t
+
   - id: asgn_cfmc_2m
     short_name: "CFM676"
     channel_name: "WA9ORC 146.76"
     rf_chain_id: chain_cfmc_2m_fm
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t
+
+  - id: asgn_cfmc_2m_p25
+    short_name: "CFM67P"
+    channel_name: "WA9ORC 146.76 P25"
+    rf_chain_id: chain_cfmc_2m_p25
     usage: "repeater"
     authorization_id: auth_fcc_amateur_t
 

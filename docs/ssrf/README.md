@@ -4,8 +4,8 @@ This directory contains automatically generated documentation for all SSRF-Lite 
 
 ## Quick Statistics
 
-- **Total SSRF Files:** 80
-- **Total Assignments:** 1,383
+- **Total SSRF Files:** 81
+- **Total Assignments:** 1,396
 - **Services Covered:** 12
 - **Modes:** AM, APRS, C4FM, CW, D-STAR, DMR, FM, NFM, NXDN, P25, PACKET
 - **Frequency Bands:** 5
@@ -37,14 +37,14 @@ This directory contains automatically generated documentation for all SSRF-Lite 
 |------|----------|-------------|-------|------------------|
 | [mmdvm_duplex_hotspot](mmdvm_duplex_hotspot.md) | amateur | 2 | DMR | custom / mmdvm_duplex_hotspot.yml |
 
-### Geographic System (65 files)
+### Geographic System (66 files)
 
 | File | Services | Assignments | Modes | Geographic Scope |
 |------|----------|-------------|-------|------------------|
 | [tarc_repeaters](tarc_repeaters.md) | amateur | 3 | FM | US / FL / Hillsborough / Tampa |
 | [florida_simulcast_group](florida_simulcast_group.md) | amateur, gmrs | 15 | FM, P25, DMR, NXDN, ... | US / FL / _Regional / florida_simulcast_group.yml |
 | [st_pete_gmrs_repeaters](st_pete_gmrs_repeaters.md) | gmrs | 12 | FM | US / FL / _Regional / gmrs |
-| [cfmc_repeaters](cfmc_repeaters.md) | amateur | 7 | FM, D-STAR, C4FM | US / IL / Cook / Chicago |
+| [cfmc_repeaters](cfmc_repeaters.md) | amateur | 9 | FM, P25, D-STAR, C4FM | US / IL / Cook / Chicago |
 | [chicagoland_dmr_system](chicagoland_dmr_system.md) | amateur | 2 | DMR | US / IL / Cook / Chicago |
 | [n9bbm_loop_repeater](n9bbm_loop_repeater.md) | amateur | 1 | FM | US / IL / Cook / Chicago |
 | [ns9rc_repeaters](ns9rc_repeaters.md) | amateur | 14 | FM, C4FM, D-STAR, AP... | US / IL / Cook / Chicago |
@@ -53,11 +53,12 @@ This directory contains automatically generated documentation for all SSRF-Lite 
 | [chicago_dmr_monitored](chicago_dmr_monitored.md) | business_itinerant_part90 | 5 | DMR | US / IL / Cook / Chicago |
 | [chicago_hotels](chicago_hotels.md) | business_itinerant_part90 | 41 | DMR, FM | US / IL / Cook / Chicago |
 | [chicago_north_side_businesses](chicago_north_side_businesses.md) | business_itinerant_part90 | 150 | FM, DMR, NXDN | US / IL / Cook / Chicago |
+| [lake_view_high_school](lake_view_high_school.md) | business_itinerant_part90 | 1 | NXDN | US / IL / Cook / Chicago |
 | [venues_chicago](venues_chicago.md) | business_itinerant_part90 | 15 | DMR, FM | US / IL / Cook / Chicago |
 | [chicago_gmrs_repeaters](chicago_gmrs_repeaters.md) | gmrs | 8 | FM | US / IL / Cook / Chicago |
 | [family_channels](family_channels.md) | amateur, gmrs | 17 | FM, DMR | US / IL / Cook / Chicago |
 | [chicago_ems_services](chicago_ems_services.md) | public_safety_part90 | 40 | P25, FM | US / IL / Cook / Chicago |
-| [chicago_fire_ems_northside](chicago_fire_ems_northside.md) | public_safety_part90 | 18 | FM, P25 | US / IL / Cook / Chicago |
+| [chicago_fire_ems_northside](chicago_fire_ems_northside.md) | public_safety_part90 | 28 | FM, P25 | US / IL / Cook / Chicago |
 | [chicago_police_department](chicago_police_department.md) | public_safety_part90 | 8 | FM | US / IL / Cook / Chicago |
 | [public_works_parks](public_works_parks.md) | public_safety_part90 | 17 | FM, DMR | US / IL / Cook / Chicago |
 | [cta](cta.md) | public_safety_part90 | 14 | FM | US / IL / Cook / Chicago |
