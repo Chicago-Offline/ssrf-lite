@@ -19,7 +19,7 @@
 - **FM:** 7
 
 ### Usage Types
-- **Simplex:** 7
+- **Receive-Only:** 7
 
 ### Frequency Bands
 - **VHF (136-174 MHz):** 7
@@ -37,10 +37,10 @@
 
 ### Unknown (7 assignments)
 
-- **asg_wx1** - simplex
-- **asg_wx2** - simplex
-- **asg_wx3** - simplex
-- **asg_wx4** - simplex
-- **asg_wx5** - simplex
-- **asg_wx6** - simplex
-- **asg_wx7** - simplex
+- **asg_wx1** - receive-only
+- **asg_wx2** - receive-only
+- **asg_wx3** - receive-only
+- **asg_wx4** - receive-only
+- **asg_wx5** - receive-only
+- **asg_wx6** - receive-only
+- **asg_wx7** - receive-only
