@@ -8,13 +8,14 @@ there may be no deployed station to hang an rf_chain off. See spec 2.6.
 
 from __future__ import annotations
 
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 from pydantic import ValidationError
 
-from generate_ssrf_codeplug import _records_from_plan_channel
-from ssrf.models.pydantic_models import ChannelPlan, ChannelPlanChannel, validate_data
+from generate_ssrf_codeplug import _records_from_plan_channel, build_records
+from ssrf.models.pydantic_models import ChannelPlan, ChannelPlanChannel, Mode, validate_data
 
 
 def _record(channel: ChannelPlanChannel) -> dict[str, object]:
@@ -71,6 +72,91 @@ def test_dmr_simplex_plan_carries_colour_code_and_timeslot() -> None:
     assert record["mode"] == "DMR"
     assert record["color_code"] == 1
     assert record["timeslots"] == [1]
+
+
+@pytest.mark.parametrize(
+    ("mode", "nac", "ran"),
+    [
+        (Mode(type="P25", nac=0x293), 0x293, None),
+        (Mode(type="NXDN", nxdn_ran=0), None, 0),
+        (None, None, None),
+    ],
+)
+def test_plan_channel_exports_digital_access_codes(
+    mode: Mode | None, nac: int | None, ran: int | None
+) -> None:
+    record = _record(ChannelPlanChannel(name="Example", freq_mhz=155.0, mode=mode))
+
+    assert record["nac"] == nac
+    assert record["nxdn_ran"] == ran
+
+
+@pytest.mark.parametrize(
+    ("mode", "expected"),
+    [
+        (
+            Mode(type="P25", nac_tx=0x293, nac_rx=0x123),
+            {"nac_rx": 0x293, "nac_tx": 0x123},
+        ),
+        (
+            Mode(type="NXDN", nxdn_ran_tx=0, nxdn_ran_rx=5, nxdn_rate_bps=9600),
+            {"nxdn_ran_rx": 0, "nxdn_ran_tx": 5, "nxdn_rate_bps": 9600},
+        ),
+        (None, {"nac_rx": None, "nxdn_ran_tx": None, "nxdn_rate_bps": None}),
+    ],
+)
+def test_plan_channel_exports_directional_codes(
+    mode: Mode | None, expected: dict[str, int | None]
+) -> None:
+    record = _record(ChannelPlanChannel(name="Example", freq_mhz=155.0, mode=mode))
+
+    assert {key: record[key] for key in expected} == expected
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {"nac_tx": -1},
+        {"nac_rx": 4096},
+        {"nxdn_ran_tx": 64},
+        {"nxdn_ran_rx": -1},
+        {"nxdn_rate_bps": 2400},
+    ],
+)
+def test_invalid_digital_parameters_are_rejected(values: dict[str, int]) -> None:
+    with pytest.raises(ValidationError):
+        Mode.model_validate({"type": "NXDN", **values})
+
+
+def test_plan_defaults_load_and_export_digital_parameters(tmp_path: Path) -> None:
+    (tmp_path / "digital.yml").write_text(
+        """\
+channel_plans:
+  - id: plan_nxdn
+    name: NXDN
+    mode:
+      type: NXDN
+      nxdn_ran: 4
+      nxdn_ran_tx: 0
+      nxdn_ran_rx: 5
+      nxdn_rate_bps: 4800
+    channels:
+      - name: Example
+        freq_mhz: 155.0
+assignments:
+  - id: asg_example
+    channel_plan_id: plan_nxdn
+    usage: simplex
+""",
+        encoding="utf-8",
+    )
+
+    record = build_records([tmp_path])[0]
+    assert record["mode"] == "NXDN"
+    assert record["nxdn_ran"] == 4
+    assert record["nxdn_ran_rx"] == 0
+    assert record["nxdn_ran_tx"] == 5
+    assert record["nxdn_rate_bps"] == 4800
 
 
 def test_plan_level_mode_applies_to_channels_without_one() -> None:

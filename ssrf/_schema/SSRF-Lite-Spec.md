@@ -281,8 +281,15 @@ Fields:
       rejected — add to the taxonomy rather than loosening the type.
     - `dcs_tx_polarity`, `dcs_rx_polarity` (`"N"` or `"I"`; optional, defaults to `"N"`)
     - `color_code` (optional, 0–15), `timeslots` (optional list of ints) — for DMR repeaters; talkgroup slot priorities live in `contacts`
-    - `nac` (optional, 0–4095) — P25 network access code
-    - `nxdn_ran` (optional, 0–63) — NXDN radio access number
+    - `nac`, `nac_tx`, `nac_rx` (optional, 0–4095) — P25 network access codes
+    - `nxdn_ran`, `nxdn_ran_tx`, `nxdn_ran_rx` (optional, 0–63) — NXDN radio access numbers
+    - `nxdn_rate_bps` (optional, 4800 or 9600) — NXDN air-interface bit rate
+
+The directional access codes describe the station: `_tx` is sent on its
+output, `_rx` is accepted on its input. The older `nac` and `nxdn_ran` fields
+record a value of **unspecified direction**; they do not fill in either
+directional field. Missing values are unknown, not radio defaults. Codeplug
+consumers must swap station TX/RX to obtain the operator radio's RX/TX.
 
 For multi-site DMR systems, capture each repeater as an `rf_chain` and centralize talkgroup metadata in `contacts`. See `chicagoland_dmr_system.yml` for a working example.
 

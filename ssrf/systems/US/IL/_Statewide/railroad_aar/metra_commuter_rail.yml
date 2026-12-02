@@ -184,7 +184,7 @@ rf_chains:
     antenna_id: ant_metra_nxdn
     rx: { freq_mhz: 150.890 }
     tx: { freq_mhz: 150.890, emission: "6K00FXE"  }
-    mode: { type: "NXDN", nxdn_ran: null, notes: "NXDN48; Chicago Union Station Ops" }
+    mode: { type: "NXDN", nxdn_ran: null, nxdn_rate_bps: 4800, notes: "NXDN48; Chicago Union Station Ops" }
 
 assignments:
   - id: asgn_metra_13_sw_north

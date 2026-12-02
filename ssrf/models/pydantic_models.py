@@ -270,8 +270,27 @@ class Mode(BaseModel):
     dcs_rx_polarity: Literal["N", "I"] = "N"
     color_code: Optional[int] = Field(default=None, ge=0, le=15)
     timeslots: Optional[List[int]] = None
-    nac: Optional[int] = Field(default=None, ge=0, le=4095)
-    nxdn_ran: Optional[int] = Field(default=None, ge=0, le=63)
+    nac: Optional[int] = Field(
+        default=None, ge=0, le=4095, description="P25 NAC with direction unspecified."
+    )
+    nac_tx: Optional[int] = Field(
+        default=None, ge=0, le=4095, description="P25 NAC transmitted by the station."
+    )
+    nac_rx: Optional[int] = Field(
+        default=None, ge=0, le=4095, description="P25 NAC received by the station."
+    )
+    nxdn_ran: Optional[int] = Field(
+        default=None, ge=0, le=63, description="NXDN RAN with direction unspecified."
+    )
+    nxdn_ran_tx: Optional[int] = Field(
+        default=None, ge=0, le=63, description="NXDN RAN transmitted by the station."
+    )
+    nxdn_ran_rx: Optional[int] = Field(
+        default=None, ge=0, le=63, description="NXDN RAN received by the station."
+    )
+    nxdn_rate_bps: Optional[Literal[4800, 9600]] = Field(
+        default=None, description="NXDN air-interface bit rate in bits per second."
+    )
     notes: Optional[str] = None
 
     @field_validator("type", mode="before")

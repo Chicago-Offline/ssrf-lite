@@ -9,6 +9,7 @@ import pytest
 from pydantic import ValidationError
 
 from generate_ssrf_codeplug import _record_from_rf_chain
+from generate_ssrf_site import _mode_summary
 from ssrf import load_ssrf_document
 from ssrf.models.pydantic_models import Mode, RFChain, Receiver, Transmitter
 
@@ -41,6 +42,88 @@ def test_repeater_chain_records_its_own_output_on_tx() -> None:
     assert record["rx_mhz"] == 462.550
     assert record["tx_mhz"] == 467.550
     assert record["ctcss"] == 225.7
+
+
+@pytest.mark.parametrize(
+    ("mode", "nac", "ran"),
+    [
+        (Mode(type="P25", nac=0x293), 0x293, None),
+        (Mode(type="NXDN", nxdn_ran=0), None, 0),
+        (Mode(type="FM"), None, None),
+    ],
+)
+def test_chain_exports_digital_access_codes(
+    mode: Mode, nac: int | None, ran: int | None
+) -> None:
+    chain = RFChain(
+        id="chain_example",
+        station_id="stn_example",
+        tx=Transmitter(freq_mhz=444.375),
+        mode=mode,
+    )
+    record = _record_from_rf_chain(
+        SimpleNamespace(service="amateur", short_name=None, channel_name="Example", id="a"),
+        chain,
+        None,
+        None,
+    )
+
+    assert record["nac"] == nac
+    assert record["nxdn_ran"] == ran
+
+
+@pytest.mark.parametrize(
+    ("mode", "expected"),
+    [
+        (
+            Mode(type="P25", nac=100, nac_tx=0x293, nac_rx=0x123),
+            {"nac": 100, "nac_rx": 0x293, "nac_tx": 0x123},
+        ),
+        (
+            Mode(type="NXDN", nxdn_ran=4, nxdn_ran_tx=0, nxdn_ran_rx=5, nxdn_rate_bps=4800),
+            {"nxdn_ran": 4, "nxdn_ran_rx": 0, "nxdn_ran_tx": 5, "nxdn_rate_bps": 4800},
+        ),
+        (
+            Mode(type="P25", nac=0x293),
+            {"nac": 0x293, "nac_rx": None, "nac_tx": None},
+        ),
+    ],
+)
+def test_chain_exports_directional_codes_from_radio_perspective(
+    mode: Mode, expected: dict[str, int | None]
+) -> None:
+    chain = RFChain(
+        id="chain_example",
+        station_id="stn_example",
+        tx=Transmitter(freq_mhz=444.375),
+        mode=mode,
+    )
+    record = _record_from_rf_chain(
+        SimpleNamespace(service="amateur", short_name=None, channel_name="Example", id="a"),
+        chain,
+        None,
+        None,
+    )
+
+    assert {key: record[key] for key in expected} == expected
+
+
+def test_site_summary_labels_station_directions_and_nxdn_rate() -> None:
+    mode = Mode(type="NXDN", nxdn_ran_tx=0, nxdn_ran_rx=5, nxdn_rate_bps=4800)
+
+    assert _mode_summary(mode)["detail"] == (
+        "RAN station tx 0 · RAN station rx 5 · NXDN 4800 bps"
+    )
+
+
+def test_existing_nxdn48_data_has_structured_rate() -> None:
+    for path, chain_id in (
+        ("ssrf/systems/US/IL/Cook/Chicago/business/lake_view_high_school.yml", "chain_lake_view_nxdn"),
+        ("ssrf/systems/US/IL/_Statewide/railroad_aar/metra_commuter_rail.yml", "chain_metra_cus_nxdn"),
+    ):
+        document = load_ssrf_document(PROJECT_ROOT / path)
+        chain = next(chain for chain in document.rf_chains if chain.id == chain_id)
+        assert chain.mode.nxdn_rate_bps == 4800
 
 
 def test_simplex_chain_omits_rx_and_still_round_trips() -> None:

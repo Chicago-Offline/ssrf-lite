@@ -64,6 +64,13 @@ Each record has the shape:
   "dcs_polarity": "N",   // DCS polarity (N or I), or null
   "color_code": 1,        // DMR color code, or null
   "timeslots": [1, 2],    // DMR timeslots, or null
+  "nac": null,            // P25 NAC, direction unspecified, or null
+  "nac_rx": null,         // NAC received by the radio, or null
+  "nac_tx": null,         // NAC transmitted by the radio, or null
+  "nxdn_ran": null,       // NXDN RAN, direction unspecified, or null
+  "nxdn_ran_rx": null,    // RAN received by the radio, or null
+  "nxdn_ran_tx": null,    // RAN transmitted by the radio, or null
+  "nxdn_rate_bps": null,  // NXDN bit rate: 4800 or 9600, or null
   "lat": 27.983104,       // site latitude, or null
   "lon": -82.490542,      // site longitude, or null
   "service": "amateur",  // SSRF service taxonomy id, or null
@@ -76,7 +83,12 @@ Each record has the shape:
 Frequencies in `codeplug.json` are **radio-centric**: `rx_mhz` is what the
 operator's radio listens to and `tx_mhz` is what it transmits, so for simplex
 channels the two are equal. CTCSS/DCS values are the tones the radio must
-encode to key the far end.
+encode to key the far end. Directional NAC and RAN values are also radio-centric:
+RX is what the station sends and TX is what it receives. The older `nac` and
+`nxdn_ran` values have unspecified direction and do not fill either directional
+field. A null value means unknown or unspecified, not a default; zero is a valid
+recorded value. NAC is an integer (for example, hexadecimal `0x293` is exported
+as `659`).
 
 This is the mirror image of the SSRF-Lite library itself, where every record is
 written from the perspective of the **station being described** — a repeater's

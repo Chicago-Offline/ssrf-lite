@@ -40,6 +40,7 @@ rf_chains:
     mode:
       type: "NXDN"
       nxdn_ran: 2
+      nxdn_rate_bps: 4800
       notes: "NXDN48. Repeater input not published by source."
 
 assignments:

@@ -34,7 +34,17 @@ def mode_summary(mode: Any) -> Dict[str, Any]:
         details.append(cc)
     if mode.nac is not None:
         details.append(f"NAC ${mode.nac:03X}")
+    if mode.nac_tx is not None:
+        details.append(f"NAC station tx ${mode.nac_tx:03X}")
+    if mode.nac_rx is not None:
+        details.append(f"NAC station rx ${mode.nac_rx:03X}")
     if mode.nxdn_ran is not None:
         details.append(f"RAN {mode.nxdn_ran}")
+    if mode.nxdn_ran_tx is not None:
+        details.append(f"RAN station tx {mode.nxdn_ran_tx}")
+    if mode.nxdn_ran_rx is not None:
+        details.append(f"RAN station rx {mode.nxdn_ran_rx}")
+    if mode.nxdn_rate_bps is not None:
+        details.append(f"NXDN {mode.nxdn_rate_bps} bps")
     out["detail"] = " · ".join(details)
     return out

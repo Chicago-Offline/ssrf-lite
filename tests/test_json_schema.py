@@ -81,6 +81,35 @@ class HeaderStampTest(unittest.TestCase):
 
 @unittest.skipUnless(HAS_JSONSCHEMA, "jsonschema is not installed")
 class JsonSchemaValidationTest(unittest.TestCase):
+    def test_directional_digital_mode_fields_validate(self) -> None:
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+
+        def doc(mode: dict) -> dict:
+            return {
+                "rf_chains": [
+                    {"id": "ch_example", "station_id": "stn_example", "mode": mode}
+                ]
+            }
+
+        mode = {
+            "type": "NXDN",
+            "nxdn_ran_tx": 0,
+            "nxdn_ran_rx": 63,
+            "nxdn_rate_bps": 4800,
+            "nac_tx": 0,
+            "nac_rx": 4095,
+        }
+        self.assertEqual(list(validator.iter_errors(doc(mode))), [])
+        for field, invalid in (
+            ("nxdn_ran_tx", 64),
+            ("nxdn_ran_rx", -1),
+            ("nxdn_rate_bps", 2400),
+            ("nac_tx", 4096),
+            ("nac_rx", -1),
+        ):
+            self.assertTrue(list(validator.iter_errors(doc({**mode, field: invalid}))))
+
     def test_all_documents_validate_against_shipped_schema(self) -> None:
         schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)

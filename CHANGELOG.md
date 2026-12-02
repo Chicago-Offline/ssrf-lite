@@ -13,6 +13,14 @@ documents; everything else is additive and only requires restamping headers
 
 ## [Unreleased]
 
+### Added
+- `codeplug.json` includes the source P25 `nac` and NXDN `nxdn_ran` for RF
+  chains and channel-plan channels, or null when unspecified.
+- Optional station-direction `nac_tx` / `nac_rx`, `nxdn_ran_tx` /
+  `nxdn_ran_rx`, and `nxdn_rate_bps` mode fields. The codeplug feed swaps
+  directional values to the radio's perspective; existing `nac` and `nxdn_ran`
+  remain direction-unspecified.
+
 ## [0.10.1] - 2026-10-03
 
 Package-only release; the specification stays at 0.10.0 and data files keep

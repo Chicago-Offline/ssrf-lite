@@ -16,6 +16,13 @@ channel records:
         "dcs_polarity": str | null, # DCS polarity (N or I)
         "color_code": int | null,   # DMR color code
         "timeslots": [int] | null,  # DMR timeslots
+        "nac": int | null,          # P25 NAC, direction unspecified
+        "nac_rx": int | null,       # P25 NAC received by the radio
+        "nac_tx": int | null,       # P25 NAC transmitted by the radio
+        "nxdn_ran": int | null,     # NXDN RAN, direction unspecified
+        "nxdn_ran_rx": int | null,  # NXDN RAN received by the radio
+        "nxdn_ran_tx": int | null,  # NXDN RAN transmitted by the radio
+        "nxdn_rate_bps": int | null, # NXDN air-interface bit rate
         "lat": float | null,        # site latitude
         "lon": float | null,        # site longitude
         "service": str | null,      # SSRF service taxonomy id
@@ -172,6 +179,13 @@ def _record_from_rf_chain(a: Any, chain: Any, station: Any, loc: Any) -> Dict[st
         "dcs_polarity": dcs_polarity,
         "color_code": mode.color_code,
         "timeslots": list(mode.timeslots) if mode.timeslots else None,
+        "nac": mode.nac,
+        "nac_rx": mode.nac_tx,
+        "nac_tx": mode.nac_rx,
+        "nxdn_ran": mode.nxdn_ran,
+        "nxdn_ran_rx": mode.nxdn_ran_tx,
+        "nxdn_ran_tx": mode.nxdn_ran_rx,
+        "nxdn_rate_bps": mode.nxdn_rate_bps,
         "lat": _round(loc.lat) if loc else None,
         "lon": _round(loc.lon) if loc else None,
         "service": a.service or (station.service if station else None),
@@ -206,6 +220,13 @@ def _record_from_plan_channel(
         "dcs_polarity": dcs_polarity,
         "color_code": mode.color_code if mode else None,
         "timeslots": list(mode.timeslots) if mode and mode.timeslots else None,
+        "nac": mode.nac if mode else None,
+        "nac_rx": mode.nac_tx if mode else None,
+        "nac_tx": mode.nac_rx if mode else None,
+        "nxdn_ran": mode.nxdn_ran if mode else None,
+        "nxdn_ran_rx": mode.nxdn_ran_tx if mode else None,
+        "nxdn_ran_tx": mode.nxdn_ran_rx if mode else None,
+        "nxdn_rate_bps": mode.nxdn_rate_bps if mode else None,
         "lat": None,
         "lon": None,
         "service": a.service or plan.service,

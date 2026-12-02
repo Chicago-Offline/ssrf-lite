@@ -1296,7 +1296,38 @@
             }
           ],
           "default": null,
+          "description": "P25 NAC with direction unspecified.",
           "title": "Nac"
+        },
+        "nac_tx": {
+          "anyOf": [
+            {
+              "maximum": 4095,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "P25 NAC transmitted by the station.",
+          "title": "Nac Tx"
+        },
+        "nac_rx": {
+          "anyOf": [
+            {
+              "maximum": 4095,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "P25 NAC received by the station.",
+          "title": "Nac Rx"
         },
         "nxdn_ran": {
           "anyOf": [
@@ -1310,7 +1341,55 @@
             }
           ],
           "default": null,
+          "description": "NXDN RAN with direction unspecified.",
           "title": "Nxdn Ran"
+        },
+        "nxdn_ran_tx": {
+          "anyOf": [
+            {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "NXDN RAN transmitted by the station.",
+          "title": "Nxdn Ran Tx"
+        },
+        "nxdn_ran_rx": {
+          "anyOf": [
+            {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "NXDN RAN received by the station.",
+          "title": "Nxdn Ran Rx"
+        },
+        "nxdn_rate_bps": {
+          "anyOf": [
+            {
+              "enum": [
+                4800,
+                9600
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "NXDN air-interface bit rate in bits per second.",
+          "title": "Nxdn Rate Bps"
         },
         "notes": {
           "anyOf": [
