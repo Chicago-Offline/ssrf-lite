@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=../../../../../../_schema/ssrf-lite-0.10.0.schema.json
+$schema: "../../../../../../_schema/ssrf-lite-0.10.0.schema.json"
+ssrf_lite_version: "0.10.0"
+ssrf_lite:
+  sources:
+    - name: "RepeaterBook - WA9VGI 146.925 Rolling Meadows, IL (reviewed 2025-06-07)"
+      url: "https://www.repeaterbook.com/repeaters/details.php?state_id=17&ID=457"
+      accessed: "2026-12-02"
+    - name: "RepeaterBook - WA9VGI 442.900 Rolling Meadows, IL (reviewed 2026-08-28)"
+      url: "https://www.repeaterbook.com/repeaters/details.php?state_id=17&ID=22366"
+      accessed: "2026-12-02"
+    - name: "RadioReference - Cook County, IL Amateur Radio (FISHFAR P25 146.925)"
+      url: "https://www.radioreference.com/db/browse/ctid/606/ham"
+      accessed: "2026-12-02"
+
+# FISHFAR (the sponsor named on both listings) runs two P25 Phase 1
+# conventional repeaters under WA9VGI from the Rolling Meadows area,
+# both NAC 0x293 and both listed as digital-only, wide-area machines.
+# RepeaterBook's 146.925 listing still says "requires membership and MDC1200
+# capable radio", which reads as a holdover from its analog days; treat the
+# 2 m machine as closed and listen-only until confirmed. RadioReference lists
+# the 2 m machine as talkgroup 10. WA9VGI's other Illinois repeaters
+# (Belvidere 442.925, Joliet 442.950, Chicago 442.975 DMR) are outside this
+# file's scope.
+
+organizations:
+  - id: org_fishfar
+    name: "FISHFAR (WA9VGI)"
+
+locations:
+  - id: loc_rolling_meadows_2m
+    name: "Rolling Meadows, IL (approx, EN52wa)"
+    lat: 42.0334 # RepeaterBook placeholder shared with other Schaumburg-area listings
+    lon: -88.0834
+  - id: loc_rolling_meadows_uhf
+    name: "Rolling Meadows, IL (approx)"
+    lat: 42.0500 # approx, RepeaterBook rounds to two places
+    lon: -88.0000
+
+stations:
+  - id: stn_wa9vgi_146p925
+    call_sign: "WA9VGI"
+    organization_id: org_fishfar
+    location_id: loc_rolling_meadows_2m
+    service: "amateur"
+  - id: stn_wa9vgi_442p900
+    call_sign: "WA9VGI"
+    organization_id: org_fishfar
+    location_id: loc_rolling_meadows_uhf
+    service: "amateur"
+
+antennas:
+  - id: ant_wa9vgi_146p925
+    station_id: stn_wa9vgi_146p925
+    name: "2m Vertical"
+    gain_dbi: null
+    height_agl_m: 41.8 # 137 ft AGL
+    height_amsl_m: null
+  - id: ant_wa9vgi_442p900
+    station_id: stn_wa9vgi_442p900
+    name: "UHF Vertical"
+    gain_dbi: null
+    height_agl_m: 87.5 # 287 ft AGL
+    height_amsl_m: null
+
+rf_chains:
+  # 2 m P25, 510 W EIRP, ~50 mi radius per the listing. Closed autopatch,
+  # linked.
+  - id: chain_wa9vgi_146p925_p25
+    station_id: stn_wa9vgi_146p925
+    antenna_id: ant_wa9vgi_146p925
+    tx:
+      freq_mhz: 146.925
+      emission: "8K10F1E"
+      bandwidth_khz: 12.5
+    rx:
+      freq_mhz: 146.325 # -0.600 MHz input
+    mode:
+      type: "P25"
+      nac: 659
+      notes: "NAC 293 hex. Digital-only, linked. Listing says membership required; treat as closed."
+
+  # 70 cm P25, 809 W EIRP, wide-area per the listing.
+  - id: chain_wa9vgi_442p900_p25
+    station_id: stn_wa9vgi_442p900
+    antenna_id: ant_wa9vgi_442p900
+    tx:
+      freq_mhz: 442.900
+      emission: "8K10F1E"
+      bandwidth_khz: 12.5
+    rx:
+      freq_mhz: 447.900 # +5.000 MHz input
+    mode:
+      type: "P25"
+      nac: 659
+      notes: "NAC 293 hex. Digital-only."
+
+authorizations:
+  - id: auth_fcc_amateur_t
+    authority: "FCC"
+    service: "amateur"
+    class: "Technician or higher"
+    identifier: null
+    notes: "TX requires US amateur license."
+
+assignments:
+  - id: asgn_wa9vgi_146p925_p25
+    short_name: "FSH92P"
+    channel_name: "FISHFAR 146.925 P25"
+    rf_chain_id: chain_wa9vgi_146p925_p25
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t
+
+  - id: asgn_wa9vgi_442p900_p25
+    short_name: "FSH90P"
+    channel_name: "FISHFAR 442.900 P25"
+    rf_chain_id: chain_wa9vgi_442p900_p25
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t

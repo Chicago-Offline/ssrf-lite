@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=../../../../../../_schema/ssrf-lite-0.10.0.schema.json
+$schema: "../../../../../../_schema/ssrf-lite-0.10.0.schema.json"
+ssrf_lite_version: "0.10.0"
+ssrf_lite:
+  sources:
+    - name: "RepeaterBook - W9BMK 443.825 Chicago, IL (RRC verified, updated 2026-04-12)"
+      url: "https://www.repeaterbook.com/repeaters/details.php?state_id=17&ID=7465"
+      accessed: "2026-12-02"
+    - name: "RepeaterBook - W9BMK 440.300 Chicago, IL (RRC verified, updated 2026-11-30)"
+      url: "https://www.repeaterbook.com/repeaters/details.php?state_id=17&ID=329"
+      accessed: "2026-12-02"
+
+# Two P25 Phase 1 conventional repeaters held by Brian Kieduk, W9BMK
+# (sponsor "DUCKFAR" on both listings). Both run NAC 0x293, the de facto
+# Chicagoland amateur P25 access code. The 443.825 machine is mixed-mode
+# (analog FM with 114.8 Hz, P25 digital) and AllStar-linked to the FM38
+# repeater system in Wisconsin; the 440.300 machine dropped analog and DMR in
+# 2022 and is P25-only, linked to the Midwest Quantar Bridge.
+
+organizations:
+  - id: org_w9bmk
+    name: "W9BMK Repeaters (Brian Kieduk, W9BMK / DUCKFAR)"
+
+locations:
+  - id: loc_chicago_w9bmk_northwest
+    name: "Chicago - Near Northwest Side (EN61dv)"
+    lat: 41.9110
+    lon: -87.6839
+  - id: loc_chicago_w9bmk_nearsouth
+    name: "Chicago - Near South Side (approx)"
+    lat: 41.8500 # approx, RepeaterBook rounds to two places
+    lon: -87.6501
+
+stations:
+  - id: stn_w9bmk_443p825
+    call_sign: "W9BMK"
+    organization_id: org_w9bmk
+    location_id: loc_chicago_w9bmk_northwest
+    service: "amateur"
+  - id: stn_w9bmk_440p300
+    call_sign: "W9BMK"
+    organization_id: org_w9bmk
+    location_id: loc_chicago_w9bmk_nearsouth
+    service: "amateur"
+
+antennas:
+  - id: ant_w9bmk_443p825
+    station_id: stn_w9bmk_443p825
+    name: "UHF Vertical"
+    gain_dbi: null
+    height_agl_m: 21.3 # 70 ft AGL
+    height_amsl_m: null
+  - id: ant_w9bmk_440p300
+    station_id: stn_w9bmk_440p300
+    name: "UHF Vertical"
+    gain_dbi: null
+    height_agl_m: 10.7 # 35 ft AGL
+    height_amsl_m: null
+
+rf_chains:
+  # 443.825 mixed-mode: analog FM (114.8 Hz) and P25 on the same pair.
+  # 233 W ERP, ~28 mi mobile radius per the listing.
+  - id: chain_w9bmk_443p825_fm
+    station_id: stn_w9bmk_443p825
+    antenna_id: ant_w9bmk_443p825
+    tx:
+      freq_mhz: 443.825
+      power_w: 233
+      emission: "16K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 448.825 # +5.000 MHz input
+    mode:
+      type: "FM"
+      ctcss_rx_hz: 114.8
+      ctcss_tx_hz: 114.8
+      notes: "AllStar-linked to the FM38 repeater system (Wisconsin)."
+
+  - id: chain_w9bmk_443p825_p25
+    station_id: stn_w9bmk_443p825
+    antenna_id: ant_w9bmk_443p825
+    tx:
+      freq_mhz: 443.825
+      power_w: 233
+      emission: "8K10F1E"
+      bandwidth_khz: 12.5
+    rx:
+      freq_mhz: 448.825
+    mode:
+      type: "P25"
+      nac: 659
+      notes: "NAC 293 hex. Shares the pair with analog FM; listen before transmitting."
+
+  # 440.300 P25-only (analog and DMR removed 2022-02). 157 W ERP, ~10 km
+  # radius per the listing. Linked to the Midwest Quantar Bridge.
+  - id: chain_w9bmk_440p300_p25
+    station_id: stn_w9bmk_440p300
+    antenna_id: ant_w9bmk_440p300
+    tx:
+      freq_mhz: 440.300
+      power_w: 157
+      emission: "8K10F1E"
+      bandwidth_khz: 12.5
+    rx:
+      freq_mhz: 445.300 # +5.000 MHz input
+    mode:
+      type: "P25"
+      nac: 659
+      notes: "NAC 293 hex. Digital-only; linked to the Midwest Quantar Bridge."
+
+authorizations:
+  - id: auth_fcc_amateur_t
+    authority: "FCC"
+    service: "amateur"
+    class: "Technician or higher"
+    identifier: null
+    notes: "TX requires US amateur license."
+
+assignments:
+  - id: asgn_w9bmk_443p825_fm
+    short_name: "BMK825"
+    channel_name: "W9BMK 443.825"
+    rf_chain_id: chain_w9bmk_443p825_fm
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t
+
+  - id: asgn_w9bmk_443p825_p25
+    short_name: "BMK82P"
+    channel_name: "W9BMK 443.825 P25"
+    rf_chain_id: chain_w9bmk_443p825_p25
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t
+
+  - id: asgn_w9bmk_440p300_p25
+    short_name: "BMK30P"
+    channel_name: "W9BMK 440.300 P25"
+    rf_chain_id: chain_w9bmk_440p300_p25
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t

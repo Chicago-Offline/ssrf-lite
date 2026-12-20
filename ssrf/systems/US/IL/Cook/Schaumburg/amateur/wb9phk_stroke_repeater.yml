@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../../../../../../_schema/ssrf-lite-0.10.0.schema.json
+$schema: "../../../../../../_schema/ssrf-lite-0.10.0.schema.json"
+ssrf_lite_version: "0.10.0"
+ssrf_lite:
+  sources:
+    - name: "RepeaterBook - WB9PHK 443.100 Schaumburg, IL (RF reviewed 2026-10-17)"
+      url: "https://www.repeaterbook.com/repeaters/details.php?state_id=17&ID=386"
+      accessed: "2026-12-02"
+
+# Schaumburg Township Radio Operators Klub (STROKE), WB9PHK. Mixed-mode
+# analog FM (114.8 Hz) and P25 Phase 1 conventional (NAC 0x293) on 443.100,
+# 2,582 W EIRP, wide-area. The listing notes it is linked as a dual-band
+# system with 146.700 / 146.100 (PL 100.0); that 2 m machine has its own
+# RepeaterBook record and is not captured here. STROKE's 927.6625 DMR
+# repeater is likewise out of scope.
+
+organizations:
+  - id: org_stroke
+    name: "Schaumburg Township Radio Operators Klub (STROKE)"
+
+locations:
+  - id: loc_schaumburg_il
+    name: "Schaumburg, IL (approx, EN52wa)"
+    lat: 42.0334 # RepeaterBook placeholder shared with other Schaumburg-area listings
+    lon: -88.0834
+
+stations:
+  - id: stn_wb9phk_443p100
+    call_sign: "WB9PHK"
+    organization_id: org_stroke
+    location_id: loc_schaumburg_il
+    service: "amateur"
+
+antennas:
+  - id: ant_wb9phk_443p100
+    station_id: stn_wb9phk_443p100
+    name: "UHF Vertical"
+    gain_dbi: null
+    height_agl_m: 58.8 # 193 ft AGL
+    height_amsl_m: null
+
+rf_chains:
+  - id: chain_wb9phk_443p100_fm
+    station_id: stn_wb9phk_443p100
+    antenna_id: ant_wb9phk_443p100
+    tx:
+      freq_mhz: 443.100
+      emission: "16K0F3E"
+      bandwidth_khz: 25
+    rx:
+      freq_mhz: 448.100 # +5.000 MHz input
+    mode:
+      type: "FM"
+      ctcss_rx_hz: 114.8
+      ctcss_tx_hz: 114.8
+      notes: "Linked with the club's 146.700 (-0.6, PL 100.0) 2 m repeater."
+
+  - id: chain_wb9phk_443p100_p25
+    station_id: stn_wb9phk_443p100
+    antenna_id: ant_wb9phk_443p100
+    tx:
+      freq_mhz: 443.100
+      emission: "8K10F1E"
+      bandwidth_khz: 12.5
+    rx:
+      freq_mhz: 448.100
+    mode:
+      type: "P25"
+      nac: 659
+      notes: "NAC 293 hex. Shares the pair with analog FM; listen before transmitting."
+
+authorizations:
+  - id: auth_fcc_amateur_t
+    authority: "FCC"
+    service: "amateur"
+    class: "Technician or higher"
+    identifier: null
+    notes: "TX requires US amateur license."
+
+assignments:
+  - id: asgn_wb9phk_443p100_fm
+    short_name: "STRK10"
+    channel_name: "STROKE 443.100"
+    rf_chain_id: chain_wb9phk_443p100_fm
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t
+
+  - id: asgn_wb9phk_443p100_p25
+    short_name: "STRK1P"
+    channel_name: "STROKE 443.100 P25"
+    rf_chain_id: chain_wb9phk_443p100_p25
+    usage: "repeater"
+    authorization_id: auth_fcc_amateur_t
