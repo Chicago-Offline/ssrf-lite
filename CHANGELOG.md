@@ -14,6 +14,12 @@ documents; everything else is additive and only requires restamping headers
 ## [Unreleased]
 
 ### Added
+- Optional `max_power_w` and `max_erp_w` on channel-plan channels, carrying the
+  regulatory power ceiling for a channel. `max_power_w` is transmitter output
+  power (MURS 47 CFR 95.2763); `max_erp_w` is effective radiated power (FRS 47
+  CFR 95.567, GMRS 47 CFR 95.1767). Both are emitted in `codeplug.json`, null
+  for RF chains and for channels with no stated limit. This is a ceiling the
+  channel imposes, not the power a station runs.
 - `codeplug.json` includes the source P25 `nac` and NXDN `nxdn_ran` for RF
   chains and channel-plan channels, or null when unspecified.
 - Optional station-direction `nac_tx` / `nac_rx`, `nxdn_ran_tx` /

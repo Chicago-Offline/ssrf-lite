@@ -501,6 +501,27 @@ class ChannelPlanChannel(BaseModel):
         description="Shorthand for a channel permitting a single emission.",
     )
     bandwidth_khz: Optional[float] = Field(default=None, gt=0)
+    max_power_w: Optional[float] = Field(
+        default=None,
+        gt=0,
+        description=(
+            "Highest transmitter output power the regulator permits on this "
+            "channel, in watts. Use when the rule is written as transmitter "
+            "or carrier output power (MURS 47 CFR 95.2763). This is a ceiling "
+            "the channel imposes, not the power a particular station runs -- "
+            "that belongs to the station's rf_chain."
+        ),
+    )
+    max_erp_w: Optional[float] = Field(
+        default=None,
+        gt=0,
+        description=(
+            "Highest effective radiated power the regulator permits on this "
+            "channel, in watts. Use when the rule is written as ERP (FRS 47 "
+            "CFR 95.567, GMRS 47 CFR 95.1767). Set alongside `max_power_w` only if the "
+            "rule genuinely constrains both."
+        ),
+    )
     emissions: Optional[List[Emission]] = Field(
         default=None,
         description=(

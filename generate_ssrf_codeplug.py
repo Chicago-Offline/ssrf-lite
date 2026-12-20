@@ -28,6 +28,8 @@ channel records:
         "service": str | null,      # SSRF service taxonomy id
         "mode": str | null,         # modulation/mode (FM, DMR, ...)
         "bandwidth_khz": float | null, # channel bandwidth (kHz)
+        "max_power_w": float | null,   # regulatory ceiling, TX output power (W)
+        "max_erp_w": float | null,     # regulatory ceiling, ERP (W)
         "name": str,                # human-readable channel name
         "short_name": str           # <=6 char label for narrow displays
     }
@@ -192,6 +194,11 @@ def _record_from_rf_chain(a: Any, chain: Any, station: Any, loc: Any) -> Dict[st
         "mode": mode.type,
         "bandwidth_khz": chain.tx.bandwidth_khz
         or _emission_bandwidth_khz(chain.tx.emission),
+        # Power ceilings are a property of a channel plan entry, not of a
+        # deployed station. Emitted as null here so every record has the
+        # same shape.
+        "max_power_w": None,
+        "max_erp_w": None,
         "name": display_name,
         "short_name": _short_name(a.short_name, display_name, callsign),
     }
@@ -238,6 +245,11 @@ def _record_from_plan_channel(
         or _mode_from_emission(designator),
         "bandwidth_khz": (emission.bandwidth_khz if emission else ch.bandwidth_khz)
         or _emission_bandwidth_khz(designator),
+        # Regulatory power ceiling for this channel, so a consumer can set a
+        # legal power level per channel instead of hardcoding a service-wide
+        # guess (FRS Ch 8-14 are 0.5 W ERP, the rest 2 W).
+        "max_power_w": ch.max_power_w,
+        "max_erp_w": ch.max_erp_w,
         # Plan channels carry the canonical national name ("Ch 06"). A local
         # assignment may prefer its own label ("M06 SAFETY") -- see
         # `display_name` handling in build_records(). Falls back to the plan
